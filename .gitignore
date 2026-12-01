@@ -31,6 +31,11 @@ data/
 .env.*
 !.env.example
 
+# local caches
+.cache/
+.npm-cache/
+scaffold-tmp/
+
 # logs and OS noise
 *.log
 .DS_Store

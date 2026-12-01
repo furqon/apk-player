@@ -1,0 +1,40 @@
+// Local development uses SQLite; production can switch the provider to postgresql
+// with the same models (JSON columns are stored as strings here).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Apk {
+  id                 String    @id @default(cuid())
+  sha256             String    @unique
+  packageName        String
+  versionName        String?
+  versionCode        Int?
+  label              String?
+  minSdk             Int?
+  targetSdk          Int?
+  abis               String    @default("[]")
+  permissions        String    @default("[]")
+  launchableActivity String?
+  iconPath           String?
+  sizeBytes          Int
+  status             String    @default("ready")
+  createdAt          DateTime  @default(now())
+  sessions           Session[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  apkId     String
+  apk       Apk       @relation(fields: [apkId], references: [id])
+  status    String    @default("queued")
+  errorCode String?
+  createdAt DateTime  @default(now())
+  endedAt   DateTime?
+}

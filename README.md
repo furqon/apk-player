@@ -46,6 +46,20 @@ mkdir -p data/tmp
 curl -L -o data/tmp/fdroid.apk https://f-droid.org/F-Droid.apk
 ```
 
+## Android runtime (next milestone)
+
+The upload/inspector path works without Android tooling. To prepare the emulator that the player
+will drive:
+
+```bash
+./scripts/sdk-setup.sh      # repo-local SDK, API 34 arm64 image, AVD (~2 GB download)
+./scripts/emulator-start.sh # headless emulator, gRPC on 8554, adb on 5555
+./scripts/emulator-stop.sh
+```
+
+Everything is installed under `.android-sdk/` and `.android/` (both gitignored); nothing is
+written to `~/Library/Android`. The player/gateway is not wired up yet.
+
 ## Storage
 
 - Uploaded APKs: `data/uploads/<sha256>.apk`

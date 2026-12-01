@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnp/
+.yarn/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# runtime data
+data/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# uploads and Android artifacts
+*.apk
+*.aab
+*.apks
+*.xapk
+
+# local Android SDK / emulator
+.android-sdk/
+.android/
+*.avd/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# logs and OS noise
+*.log
+.DS_Store
+
+# typescript
+*.tsbuildinfo
+

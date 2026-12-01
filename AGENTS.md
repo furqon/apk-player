@@ -42,6 +42,8 @@ Useful commands:
 npm run dev            # web app (Turbopack)
 npm run lint           # ESLint
 npm run build          # production build check
+npm run test:parse     # parse a sample APK (data/tmp/fdroid.apk)
+npm run test:upload    # exercise the upload route in-process
 ./scripts/emulator-start.sh   # boot headless emulator + verify adb
 adb devices
 ```

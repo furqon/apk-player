@@ -7,12 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:parse": "tsx scripts/test-parse.mts",
+    "test:upload": "tsx scripts/verify-upload.ts",
     "db:push": "XDG_CACHE_HOME=.cache prisma db push",
     "db:studio": "XDG_CACHE_HOME=.cache prisma studio",
     "postinstall": "XDG_CACHE_HOME=.cache prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",
+    "adm-zip": "^0.6.1",
+    "app-info-parser": "^1.1.6",
     "next": "^15.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -29,6 +33,7 @@
     "postcss": "^8.4.49",
     "prisma": "^6.0.0",
     "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.0"
   }
 }
